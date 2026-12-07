@@ -34,10 +34,26 @@
 
   <script>
     document.getElementById("buy-btn").addEventListener("click", () => {
-      const name = document.getElementById("viewer-name").value;
+      const name = document.getElementById("viewer-name").value.trim();
       const type = document.getElementById("ticket-type").value;
       const count = Number(document.getElementById("tickets-count").value);
       const receipt = document.getElementById("receipt");
+
+      if (!name) {
+        receipt.style.display = "block";
+        receipt.style.background = "#fee2e2";
+        receipt.style.color = "#991b1b";
+        receipt.textContent = "Ошибка: укажите имя зрителя.";
+        return;
+      }
+
+      if (!Number.isFinite(count) || count <= 0) {
+        receipt.style.display = "block";
+        receipt.style.background = "#fee2e2";
+        receipt.style.color = "#991b1b";
+        receipt.textContent = "Ошибка: количество билетов должно быть больше 0.";
+        return;
+      }
 
       const pricePerTicket = type === "vip" ? 300 : 1500;
       const total = pricePerTicket * count;
